@@ -6,7 +6,11 @@
       "category": "Flowers",
       "price": "₹99–199",
       "description": "A handmade crochet flower stem that never wilts.",
-      "image": "/images/sun.jpg"
+      "image": "/images/flower1.jpg",
+      "images": [
+        "/images/flower2.jpg",
+        "/images/flower3.jpg"
+      ]
     },
     {
       "id": "strawberry-flower-keychain",
