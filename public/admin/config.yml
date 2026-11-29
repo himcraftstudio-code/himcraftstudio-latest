@@ -28,8 +28,8 @@ collections:
                 widget: "string"
               - label: "Category"
                 name: "category"
-                widget: "select"
-                options: ["Flowers", "Keychains", "Bags", "Winter", "Home Décor", "Custom"]
+                widget: "string"
+                hint: "Use the same spelling each time, e.g. Flowers, Keychains, Bags, Winter"
               - label: "Price"
                 name: "price"
                 widget: "string"
@@ -45,3 +45,18 @@ collections:
                 required: false
                 hint: "Extra photos shown in the product gallery"
                 field: {label: "Photo", name: "photo", widget: "image"}
+              - label: "Colours (optional)"
+                name: "colors"
+                widget: "list"
+                required: false
+                hint: "Each colour can have its own photo. Colours without a photo show a 'No image' placeholder."
+                fields:
+                  - {label: "Colour name", name: "name", widget: "string"}
+                  - {label: "Swatch colour", name: "hex", widget: "color", required: false}
+                  - {label: "Photo for this colour", name: "image", widget: "image", required: false}
+                  - label: "More photos of this colour"
+                    name: "images"
+                    widget: "list"
+                    required: false
+                    field: {label: "Photo", name: "photo", widget: "image"}
+

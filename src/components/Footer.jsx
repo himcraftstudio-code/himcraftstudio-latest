@@ -1,18 +1,33 @@
-import {S, wa, INSTAGRAM_URL} from '../lib'
-export default function Footer() {
+import { useSite, waLink } from '../lib'
+import { IconHome, IconShop, IconSpark, IconMail, IconWA, IconInsta } from './Icons'
+
+export default function Footer({ showNav = true }) {
+  const s = useSite()
   return <>
-    <footer><div className="w fg">
-      <div><a className="logo" href="#top"><img src="/images/logo.png" alt="Him Craft Studio"/></a>
-        <p>Handmade woollen creations, crafted by hand and inspired by the Himalayas.</p></div>
-      <div><b>Explore</b><a href="#catalog">Catalog</a><a href="#how">How it works</a><a href="#faq">FAQ</a></div>
-      <div><b>Reach us</b><a href={`tel:+${S.phone}`} style={{color: 'var(--ink)', fontWeight: 600}}>{S.phone_display}</a><a href={wa('Hi!')} style={{color: 'var(--wa)'}}>Chat on WhatsApp</a><a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">Instagram ↗</a></div>
-      <div style={{gridColumn: 'span 2', fontSize: 13}}>© {new Date().getFullYear()} Him Craft Studio. All pieces handmade to order.</div>
-    </div></footer>
-    <nav className="bn">
-      <a href="#top"><span>⌂</span>Home</a><a href="#catalog"><span>❀</span>Shop</a>
-      <a className="c" href={wa('Hi!')} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round"><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 19.5z"/></svg></a>
-      <a href="#how"><span>✦</span>How</a><a href="#contact"><span>✉</span>Enquire</a>
-    </nav>
+    <footer>
+      <div className="w fgrid">
+        <div className="fb">
+          <a className="logo" href="/" aria-label="Him Craft Studio home"><img src="/images/logo.png" alt="Him Craft Studio" width="120" height="64"/></a>
+          <p>Handmade woollen creations, crafted one stitch at a time and inspired by the Himalayas.</p>
+          <div className="soc">
+            <a href={waLink(s.phone, 'Hi!')} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><IconWA/></a>
+            <a href={s.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram"><IconInsta/></a>
+          </div>
+        </div>
+        <div className="fcols">
+          <div className="fc"><h4>Shop</h4><a href="/#catalog">All pieces</a><a href="/#collections">Collections</a><a href="/#contact">Custom order</a></div>
+          <div className="fc"><h4>Info</h4><a href="/#story">Our story</a><a href="/#how">How it works</a><a href="/#faq">FAQ</a></div>
+          <div className="fc"><h4>Contact</h4><a href={`tel:+${s.phone}`}>{s.phone_display}</a><a href={waLink(s.phone, 'Hi!')} target="_blank" rel="noopener noreferrer">WhatsApp</a><span className="fh">{s.hours}</span></div>
+        </div>
+      </div>
+      <div className="w fbot"><span>© {new Date().getFullYear()} Him Craft Studio · All pieces handmade to order</span><span className="fnote"><IconSpark/> Crafted in the Himalayas</span></div>
+    </footer>
+    {showNav && <nav className="bn" aria-label="Quick navigation">
+      <a href="/"><IconHome/>Home</a>
+      <a href="/#catalog"><IconShop/>Shop</a>
+      <a className="c" href={waLink(s.phone, 'Hi!')} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"><IconWA/></a>
+      <a href="/#how"><IconSpark/>How</a>
+      <a href="/#contact"><IconMail/>Enquire</a>
+    </nav>}
   </>
 }

@@ -1,25 +1,20 @@
-# Him Craft Studio website starter
+# Him Craft Studio
 
-## Requirements
-- Node.js LTS
-- Git
-- GitHub account
+React + Vite + Tailwind + Decap CMS. Everything on the site is driven by two data files that Decap edits:
 
-## Run locally
-```bash
-npm install
-npm run dev
-```
+- `public/data/products.json`  → pieces, categories, collections, photos, colours
+- `public/data/site.json`      → announcement bar, hero text/photos, story, contact details, FAQs
 
-Open the local URL printed by Vite.
+Both files are bundled into the build, so the site never shows an empty page, and are re-read live in the browser.
 
-## Build
-```bash
-npm run build
-```
+## Run
+    npm install
+    npm run dev
 
-## Before launch
-1. Check `src/config.js`: WhatsApp number, phone shown on the site and Instagram link.
-2. Add or change products in the CMS (`/admin`) or in `public/data/products.json`. Photos live in `public/images/`.
-4. Create the GitHub repository and configure Decap CMS authentication. The CMS login is not enabled until its secure OAuth configuration is completed.
-5. Deploy the `dist` folder using Cloudflare Pages (build command: `npm run build`, output directory: `dist`).
+## Check what loaded (phone-friendly)
+Open the site with `?debug` at the end of the address (e.g. `https://your-site/?debug`).
+It lists every product and marks any photo whose file is missing.
+
+## Deploy (Cloudflare Pages)
+Build command `npm run build`, output directory `dist`.
+Every save in `/admin` commits to GitHub and triggers a rebuild (about 1–2 minutes).
